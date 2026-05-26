@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Báo Giá - An Tâm Khoẻ</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 18mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Helvetica Neue', 'Segoe UI', 'Arial', sans-serif;
+    color: #1f2937;
+    line-height: 1.65;
+    font-size: 11pt;
+    margin: 0;
+    padding: 0;
+  }
+  .header {
+    text-align: center;
+    border-bottom: 3px solid #0d9488;
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+  }
+  .header h1 {
+    color: #0d9488;
+    font-size: 22pt;
+    margin: 0 0 6px 0;
+    letter-spacing: 0.5px;
+  }
+  .header .subtitle {
+    color: #6b7280;
+    font-size: 10pt;
+    font-style: italic;
+  }
+  .meta-box {
+    background: #f0fdfa;
+    border-left: 4px solid #0d9488;
+    padding: 12px 16px;
+    margin-bottom: 22px;
+    border-radius: 4px;
+  }
+  .meta-box p { margin: 4px 0; }
+  .meta-box strong { color: #0f766e; }
+
+  h2 {
+    color: #0d9488;
+    font-size: 14pt;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 6px;
+    margin-top: 28px;
+    margin-bottom: 14px;
+  }
+  h3 {
+    color: #115e59;
+    font-size: 12.5pt;
+    margin-top: 18px;
+    margin-bottom: 8px;
+  }
+
+  .version-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    page-break-inside: avoid;
+    background: #fafafa;
+  }
+  .version-card.featured {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ecfdf5 100%);
+    border: 2px solid #0d9488;
+  }
+  .version-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .version-title .name {
+    font-size: 13pt;
+    font-weight: bold;
+    color: #0f766e;
+  }
+  .version-title .price {
+    background: #0d9488;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 11pt;
+  }
+  .version-title .price.special {
+    background: #6b7280;
+  }
+  .price-note {
+    font-size: 9.5pt;
+    color: #6b7280;
+    font-style: italic;
+    margin-top: -4px;
+    margin-bottom: 8px;
+  }
+  .version-card ul {
+    margin: 6px 0;
+    padding-left: 22px;
+  }
+  .version-card li {
+    margin-bottom: 4px;
+  }
+  .target {
+    background: #fef3c7;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 10pt;
+    margin-top: 8px;
+    border-left: 3px solid #f59e0b;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 10.5pt;
+  }
+  th {
+    background: #0d9488;
+    color: white;
+    padding: 10px;
+    text-align: left;
+  }
+  td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  tr:nth-child(even) td {
+    background: #f9fafb;
+  }
+  td.price {
+    font-weight: bold;
+    color: #0f766e;
+    text-align: right;
+  }
+
+  .promo-box {
+    border: 2px dashed #f59e0b;
+    background: #fffbeb;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    page-break-inside: avoid;
+  }
+  .promo-box h3 {
+    color: #d97706;
+    margin-top: 0;
+  }
+  .promo-warning {
+    background: #fef2f2;
+    border-left: 4px solid #dc2626;
+    padding: 10px 14px;
+    border-radius: 4px;
+    color: #991b1b;
+    margin-top: 10px;
+    font-size: 10.5pt;
+  }
+
+  .service-list {
+    list-style: none;
+    padding-left: 0;
+  }
+  .service-list li {
+    padding: 8px 12px;
+    background: #f0fdfa;
+    margin-bottom: 6px;
+    border-radius: 4px;
+    border-left: 3px solid #0d9488;
+  }
+  .commitment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .commitment-grid div {
+    background: #f0fdfa;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border-left: 3px solid #0d9488;
+  }
+
+  .contact-box {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-top: 14px;
+  }
+  .contact-box p { margin: 6px 0; }
+
+  .footer {
+    margin-top: 30px;
+    padding-top: 14px;
+    border-top: 2px solid #0d9488;
+    text-align: center;
+    color: #6b7280;
+    font-style: italic;
+    font-size: 10pt;
+  }
+  .signature {
+    margin-top: 40px;
+    text-align: right;
+    page-break-inside: avoid;
+  }
+  .signature .title {
+    font-weight: bold;
+    color: #0f766e;
+    margin-bottom: 60px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>BÁO GIÁ GIẢI PHÁP PHẦN MỀM QUẢN TRỊ DOANH NGHIỆP</h1>
+  <div class="subtitle">Giải pháp đóng gói toàn diện cho doanh nghiệp thương mại &amp; dịch vụ</div>
+</div>
+
+<div class="meta-box">
+  <p><strong>Kính gửi:</strong> Chị Dung</p>
+  <p><strong>Công ty:</strong> An Tâm Khoẻ</p>
+  <p><strong>Ngày báo giá:</strong> 26/05/2026</p>
+  <p><strong>Hiệu lực báo giá:</strong> 30 ngày kể từ ngày phát hành</p>
+</div>
+
+<h2>I. GIỚI THIỆU CHUNG</h2>
+<p>Chúng tôi xin trân trọng gửi tới Quý Công ty bộ giải pháp <strong>Phần mềm Quản trị Doanh nghiệp</strong> được đóng gói theo 5 cấp độ, phù hợp với từng giai đoạn phát triển và quy mô vận hành của doanh nghiệp.</p>
+<p>Giải pháp được thiết kế riêng cho các doanh nghiệp <strong>thương mại và dịch vụ</strong>, giúp toàn bộ công ty vận hành trên <strong>một hệ thống duy nhất</strong>, tập trung dữ liệu, tối ưu quản trị.</p>
+
+<h2>II. CHI TIẾT CÁC GÓI PHẦN MỀM</h2>
+
+<div class="version-card">
+  <div class="version-title">
+    <span class="name">VERSION 1 — Gói Cơ Bản</span>
+    <span class="price">100.000.000 VNĐ</span>
+  </div>
+  <div class="price-note">Một trăm triệu đồng · Bàn giao trọn gói 1 lần</div>
+  <ul>
+    <li>Xây dựng phần mềm quản trị công việc dựa trên tập hợp các tính năng sẵn có tốt nhất trên thị trường</li>
+    <li>Toàn bộ công ty hoạt động trên <strong>1 hệ thống thống nhất</strong></li>
+    <li>Dữ liệu tập trung tại <strong>1 nơi</strong>, thuận tiện quản lý và lưu trữ</li>
+  </ul>
+  <div class="target"><strong>Phù hợp với:</strong> Doanh nghiệp mới bắt đầu chuẩn hoá quy trình, quy mô vừa và nhỏ.</div>
+</div>
+
+<div class="version-card">
+  <div class="version-title">
+    <span class="name">VERSION 2 — Gói Nâng Cao</span>
+    <span class="price">300.000.000 VNĐ</span>
+  </div>
+  <div class="price-note">Ba trăm triệu đồng · Bàn giao trọn gói 1 lần</div>
+  <ul>
+    <li>Đóng gói <strong>toàn bộ doanh nghiệp</strong> trên 1 hệ thống công ty duy nhất</li>
+    <li>Hỗ trợ CEO quản lý, điều hành toàn diện trên một nền tảng:
+      <ul>
+        <li>Giao việc</li>
+        <li>Chấm công — Tính lương</li>
+        <li>Lịch làm việc</li>
+        <li>Duyệt chi</li>
+        <li>Và toàn bộ các nghiệp vụ quản trị khác</li>
+      </ul>
+    </li>
+    <li>Tất cả các vấn đề điều hành đều nằm trong <strong>1 hệ thống</strong></li>
+  </ul>
+  <div class="target"><strong>Phù hợp với:</strong> Doanh nghiệp cần điều hành tập trung, CEO muốn nắm bắt toàn bộ hoạt động real-time.</div>
+</div>
+
+<div class="version-card featured">
+  <div class="version-title">
+    <span class="name">VERSION 3 — Gói Tích Hợp AI</span>
+    <span class="price">500.000.000 VNĐ</span>
+  </div>
+  <div class="price-note">Năm trăm triệu đồng · Bàn giao trọn gói 1 lần</div>
+  <ul>
+    <li>Bản nâng cấp của Version 2</li>
+    <li><strong>Tích hợp AI</strong> vào xử lý tác vụ công việc của từng bộ phận</li>
+    <li>Khả năng <strong>autopilot</strong> cho nhân viên ở các tác vụ lặp lại, xử lý dữ liệu, ra báo cáo</li>
+    <li>Giảm tải khối lượng công việc thủ công, tăng tốc độ xử lý và độ chính xác</li>
+  </ul>
+  <div class="target"><strong>Phù hợp với:</strong> Doanh nghiệp muốn tối ưu nhân sự, tăng năng suất bằng AI.</div>
+</div>
+
+<div class="version-card featured">
+  <div class="version-title">
+    <span class="name">VERSION 4 — Gói Trợ Lý Ảo Toàn Quyền</span>
+    <span class="price">1.500.000.000 VNĐ</span>
+  </div>
+  <div class="price-note">Một tỷ năm trăm triệu đồng · Bàn giao trọn gói 1 lần</div>
+  <ul>
+    <li>Bản <strong>siêu nâng cấp</strong> của Version 3</li>
+    <li>Tính năng <strong>Trợ Lý Ảo Toàn Quyền</strong> — X2 toàn bộ số lượng nhân sự công ty</li>
+    <li>Mỗi nhân viên được trang bị <strong>1 trợ lý ảo riêng</strong>, có thể:
+      <ul>
+        <li>Tư vấn chuyên môn</li>
+        <li>Hỗ trợ tác vụ</li>
+        <li>Điều phối công việc cá nhân</li>
+      </ul>
+    </li>
+    <li>Trợ lý ảo phân quyền <strong>theo đúng cấp độ</strong> của nhân viên</li>
+    <li>CEO có thể giao <strong>một phần hoặc toàn quyền</strong> vận hành cho AI</li>
+  </ul>
+  <div class="target"><strong>Phù hợp với:</strong> Doanh nghiệp tham vọng dẫn đầu, sẵn sàng tái cấu trúc nhân sự bằng AI.</div>
+</div>
+
+<div class="version-card">
+  <div class="version-title">
+    <span class="name">VERSION 5 — Doanh Nghiệp Không Con Người</span>
+    <span class="price special">Chưa thương mại hoá</span>
+  </div>
+  <ul>
+    <li>Tư tưởng <strong>doanh nghiệp không con người</strong></li>
+    <li>Doanh nghiệp chỉ còn 2 thành phần:
+      <ul>
+        <li><strong>Face-to-face</strong> (tiếp xúc khách hàng trực tiếp)</li>
+        <li><strong>Logistics</strong> (vận hành vật lý)</li>
+      </ul>
+    </li>
+    <li>Toàn bộ phần còn lại do AI vận hành tự động</li>
+  </ul>
+  <div class="target"><em>Phiên bản này hiện chưa mở bán thương mại — sẽ thông báo khi có lộ trình ra mắt.</em></div>
+</div>
+
+<h2>III. BẢNG TỔNG HỢP GIÁ</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 12%;">Version</th>
+      <th style="width: 38%;">Tên gói</th>
+      <th style="width: 28%; text-align: right;">Giá (VNĐ)</th>
+      <th style="width: 22%;">Hình thức</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Ver 1</strong></td><td>Cơ Bản</td><td class="price">100.000.000</td><td>Bàn giao 1 lần</td></tr>
+    <tr><td><strong>Ver 2</strong></td><td>Nâng Cao</td><td class="price">300.000.000</td><td>Bàn giao 1 lần</td></tr>
+    <tr><td><strong>Ver 3</strong></td><td>Tích Hợp AI</td><td class="price">500.000.000</td><td>Bàn giao 1 lần</td></tr>
+    <tr><td><strong>Ver 4</strong></td><td>Trợ Lý Ảo Toàn Quyền</td><td class="price">1.500.000.000</td><td>Bàn giao 1 lần</td></tr>
+    <tr><td><strong>Ver 5</strong></td><td>Không Con Người</td><td class="price">Chưa bán</td><td>—</td></tr>
+  </tbody>
+</table>
+<p style="font-style: italic; color: #6b7280; font-size: 10pt;">* Báo giá áp dụng cho các doanh nghiệp thuộc lĩnh vực <strong>thương mại và dịch vụ</strong>.</p>
+
+<h2>IV. ƯU ĐÃI ĐẶC BIỆT (CÓ THỜI HẠN)</h2>
+<p>Tại thời điểm hiện tại, chúng tôi dành tặng Quý Công ty <strong>01 trong 02 ưu đãi</strong> dưới đây <em>(chỉ được chọn 1)</em>:</p>
+
+<div class="promo-box">
+  <h3>🎁 Ưu đãi 1 — MUA 1 TẶNG 1</h3>
+  <ul>
+    <li>Mua <strong>1 hệ thống</strong>, tặng thêm <strong>1 hệ thống cùng cấp</strong> cho công ty thứ 2</li>
+    <li>Áp dụng cho mọi version từ Ver 1 → Ver 4</li>
+  </ul>
+</div>
+
+<div class="promo-box">
+  <h3>🎁 Ưu đãi 2 — UPDATE 1 CẤP VERSION</h3>
+  <ul>
+    <li>Áp dụng cho khách mua <strong>Ver 1</strong> hoặc <strong>Ver 2</strong></li>
+    <li>Được <strong>nâng cấp miễn phí lên 1 cấp version cao hơn</strong>:
+      <ul>
+        <li>Mua Ver 1 → Nhận Ver 2</li>
+        <li>Mua Ver 2 → Nhận Ver 3</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<div class="promo-warning">
+  ⚠️ <strong>Lưu ý:</strong> Khách hàng chỉ được chọn <strong>1 trong 2 ưu đãi</strong>, không áp dụng đồng thời.
+</div>
+
+<h2>V. DỊCH VỤ HẬU MÃI</h2>
+<p>Ngoài phần mềm bàn giao, Công ty chúng tôi cung cấp các dịch vụ hỗ trợ lâu dài:</p>
+<ul class="service-list">
+  <li>✅ <strong>Bảo trì hệ thống</strong> định kỳ</li>
+  <li>✅ <strong>Lưu trữ dữ liệu</strong> an toàn</li>
+  <li>✅ <strong>Update cơ bản</strong> hệ thống theo phiên bản mới</li>
+</ul>
+<p style="background: #fef3c7; padding: 10px 14px; border-radius: 6px; font-style: italic;">
+  💬 Mức phí dịch vụ hậu mãi sẽ được trao đổi và thoả thuận sau khi triển khai xong hệ thống chính.
+</p>
+
+<h2>VI. CAM KẾT CỦA CHÚNG TÔI</h2>
+<div class="commitment-grid">
+  <div>🔒 <strong>Bảo mật tuyệt đối</strong> dữ liệu khách hàng</div>
+  <div>🚀 <strong>Bàn giao đúng tiến độ</strong> cam kết</div>
+  <div>🛠️ <strong>Hỗ trợ kỹ thuật</strong> xuyên suốt triển khai</div>
+  <div>📈 <strong>Đồng hành lâu dài</strong> cùng doanh nghiệp</div>
+</div>
+
+<h2>VII. THÔNG TIN LIÊN HỆ</h2>
+<div class="contact-box">
+  <p><strong>Người phụ trách:</strong> ............................................................</p>
+  <p><strong>Điện thoại:</strong> ............................................................</p>
+  <p><strong>Email:</strong> ............................................................</p>
+</div>
+
+<div class="footer">
+  Trân trọng cảm ơn Chị Dung và Công ty An Tâm Khoẻ đã quan tâm đến giải pháp của chúng tôi.<br>
+  Chúng tôi rất mong có cơ hội được đồng hành cùng Quý Công ty trên hành trình chuyển đổi số.
+</div>
+
+<div class="signature">
+  <div class="title">NGƯỜI LẬP BÁO GIÁ</div>
+  <div>(Ký, ghi rõ họ tên)</div>
+</div>
+
+</body>
+</html>
